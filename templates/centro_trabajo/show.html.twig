@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CentroTrabajo{% endblock %}
+
+{% block body %}
+    <h1>CentroTrabajo</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ centro_trabajo.id }}</td>
+            </tr>
+            <tr>
+                <th>Nombre</th>
+                <td>{{ centro_trabajo.nombre }}</td>
+            </tr>
+            <tr>
+                <th>Direccion</th>
+                <td>{{ centro_trabajo.direccion }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_centro_trabajo_index') }}">back to list</a>
+
+    <a href="{{ path('app_centro_trabajo_edit', {'id': centro_trabajo.id}) }}">edit</a>
+
+    {{ include('centro_trabajo/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New CentroTrabajo{% endblock %}
+
+{% block body %}
+    <h1>Create new CentroTrabajo</h1>
+
+    {{ include('centro_trabajo/_form.html.twig') }}
+
+    <a href="{{ path('app_centro_trabajo_index') }}">back to list</a>
+{% endblock %}

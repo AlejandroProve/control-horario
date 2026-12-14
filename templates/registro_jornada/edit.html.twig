@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit RegistroJornada{% endblock %}
+
+{% block body %}
+    <h1>Edit RegistroJornada</h1>
+
+    {{ include('registro_jornada/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_registro_jornada_index') }}">back to list</a>
+
+    {{ include('registro_jornada/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CentroTrabajo index{% endblock %}
+
+{% block body %}
+    <h1>CentroTrabajo index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Direccion</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for centro_trabajo in centro_trabajos %}
+            <tr>
+                <td>{{ centro_trabajo.id }}</td>
+                <td>{{ centro_trabajo.nombre }}</td>
+                <td>{{ centro_trabajo.direccion }}</td>
+                <td>
+                    <a href="{{ path('app_centro_trabajo_show', {'id': centro_trabajo.id}) }}">show</a>
+                    <a href="{{ path('app_centro_trabajo_edit', {'id': centro_trabajo.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_centro_trabajo_new') }}">Create new</a>
+{% endblock %}

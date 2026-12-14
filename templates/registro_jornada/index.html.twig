@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}RegistroJornada index{% endblock %}
+
+{% block body %}
+    <h1>Registro Jornada</h1>
+
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Notas</th>
+                <th>Empleado</th>
+                <th>Centro</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for registro_jornada in registro_jornadas %}
+            <tr>
+                <td>{{ registro_jornada.id }}</td>
+                <td>{{ registro_jornada.entrada ? registro_jornada.entrada|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ registro_jornada.salida ? registro_jornada.salida|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ registro_jornada.notas }}</td>
+                <td>{{ registro_jornada.empleado.email }}</td>
+                <td>{{ registro_jornada.centro.nombre }}</td>
+                <td>
+                    <a href="{{ path('app_registro_jornada_show', {'id': registro_jornada.id}) }}">show</a>
+                    <a href="{{ path('app_registro_jornada_edit', {'id': registro_jornada.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn-primary" href="{{ path('app_registro_jornada_new') }}">Create new</a>
+{% endblock %}
