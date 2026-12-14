@@ -1,0 +1,8 @@
+{{ form_start(form) }}
+    {{ form_row(form.email) }}
+    {{ form_row(form.plainPassword) }}
+    {{ form_row(form.esAdmin) }}
+
+    <button class="btn btn-primary">{{ button_label|default('Guardar') }}</button>
+    <a href="{{ path('app_empleado_index') }}" class="btn btn-secondary">Cancelar</a>
+{{ form_end(form) }}

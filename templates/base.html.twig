@@ -26,7 +26,12 @@
                 <a class="navbar-brand" href="/">Control de jornada</a>
                 <div class="navbar-nav me-auto">
                     <a class="nav-link" href="{{ path('app_fichar') }}">Fichar</a>
-                    <a class="nav-link" href="/registro/jornada">Registros</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="nav-link" href="/registro/jornada">Registros</a>
+                        <a class="nav-link" href="/centro/trabajo">Centros</a>
+                        <a class="nav-link" href="{{ path('app_empleado_index') }}">Empleados</a>
+                    {% endif %}
+
                 </div>
 
                 {% if app.user %}
@@ -39,6 +44,15 @@
         <div class="container mt-4">
             <div class="card shadow-sm">
                 <div class="card-body p-4">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
                     {% block body %}{% endblock %}
                 </div>
             </div>

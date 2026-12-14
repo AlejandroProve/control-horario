@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editar empleado{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Editar empleado</h1>
+
+    {{ include('empleado/_form.html.twig', {'button_label': 'Guardar cambios'}) }}
+{% endblock %}

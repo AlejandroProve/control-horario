@@ -31,6 +31,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\Column(options: ['default' => true])]
+    private bool $activo = true;
+
+    public function isActivo(): bool
+    {
+        return $this->activo;
+    }
+
+    public function setActivo(bool $activo): static
+    {
+        $this->activo = $activo;
+
+        return $this;
+    }
+
     public function getId(): ?int
     {
         return $this->id;
@@ -102,7 +117,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $data = (array) $this;
         $data["\0" . self::class . "\0password"] = hash('crc32c', $this->password);
-        
+
         return $data;
     }
 
@@ -113,7 +128,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     }
 
 
-    public function __toString():string
+    public function __toString(): string
     {
         return (string)$this->email;
     }

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Empleados{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Empleados</h1>
+        <a href="{{ path('app_empleado_new') }}" class="btn btn-primary">Nuevo empleado</a>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for empleado in empleados %}
+                <tr>
+                    <td>{{ empleado.email }}</td>
+                    <td>
+                        {% if 'ROLE_ADMIN' in empleado.roles %}
+                            <span class="badge bg-danger">Administrador</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Empleado</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if empleado.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ path('app_empleado_edit', {'id': empleado.id}) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+
+                        <form method="post" action="{{ path('app_empleado_delete', {'id': empleado.id}) }}" class="d-inline" onsubmit="return confirm('¿Eliminar este empleado?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ empleado.id) }}">
+                            <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+
+                        <form method="post" action="{{ path('app_empleado_toggle_activo', {id: empleado.id}) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('toggle' ~ empleado.id) }}">
+                            <button class="btn btn-sm {{ empleado.activo ? 'btn-outline-warning' : 'btn-outline-success' }}">
+                                {{ empleado.activo ? 'Desactivar' : 'Activar' }}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No hay empleados todavía.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

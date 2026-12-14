@@ -13,6 +13,35 @@ los registros de la jornada.
 - Consulta de los fichajes del día.
 - CRUD de centros de trabajo y registros de jornada para administración.
 
+## Gestión de empleados
+
+La aplicación incluye un CRUD de empleados accesible solo para usuarios con rol `ROLE_ADMIN`.
+
+Desde el menú **Empleados** se puede:
+
+- Crear empleados con correo, contraseña y rol.
+- Listar todos los empleados con su rol y estado.
+- Editar sus datos y contraseña.
+- Eliminar empleados que no tengan fichajes asociados.
+- Activar o desactivar cuentas sin borrar su historial.
+
+Los empleados desactivados no pueden iniciar sesión, pero sus registros de jornada se conservan.
+
+### Protección del historial
+
+No se permite eliminar un empleado que tenga registros en `registro_jornada`. En ese caso, la aplicación muestra un aviso y recomienda desactivar la cuenta.
+
+Esto evita dejar fichajes huérfanos y permite conservar el historial necesario para el control horario.
+
+### Roles
+
+- `ROLE_ADMIN`: acceso a Fichar, Registros, Centros y Empleados.
+- `ROLE_USER`: acceso únicamente a Fichar.
+
+### Mensajes flash
+
+Las acciones de crear, editar, eliminar, activar y desactivar muestran mensajes de confirmación o error en la parte superior del contenido.
+
 ## Tecnologías
 
 - PHP 8.2 o superior
@@ -93,9 +122,10 @@ Después inserta el usuario en la base de datos con ese hash.
 
 ## Próximos pasos
 
-- Restringir el CRUD de registros al rol de administrador.
 - Añadir un resumen de horas trabajadas por día o semana.
 - Incluir filtros por empleado, centro y rango de fechas.
+
+
 
 ## Autor
 
