@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Resumen de horas{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Resumen de horas</h1>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Empleado</label>
+            <select name="empleado" class="form-select">
+                <option value="">Todos</option>
+                {% for empleado in empleados %}
+                    <option value="{{ empleado.id }}"
+                        {{ empleadoSeleccionado and empleadoSeleccionado.id == empleado.id ? 'selected' : '' }}>
+                        {{ empleado.email }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Desde</label>
+            <input type="date" name="desde" value="{{ desde|date('Y-m-d') }}" class="form-control">
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Hasta</label>
+            <input type="date" name="hasta" value="{{ hasta|date('Y-m-d') }}" class="form-control">
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-primary w-100">Filtrar</button>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted">Total del periodo</div>
+                    <div class="h3 mb-0">{{ totalHoras }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted">Registros encontrados</div>
+                    <div class="h3 mb-0">{{ totalRegistros }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted">Jornadas cerradas</div>
+                    <div class="h3 mb-0">{{ totalConSalida }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Empleado</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Centro</th>
+                <th>Horas</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+                <tr>
+                    <td>{{ fila.registro.entrada|date('d/m/Y') }}</td>
+                    <td>{{ fila.registro.empleado.email }}</td>
+                    <td>{{ fila.registro.entrada|date('H:i') }}</td>
+                    <td>
+                        {% if fila.registro.salida %}
+                            {{ fila.registro.salida|date('H:i') }}
+                        {% else %}
+                            <span class="badge bg-warning text-dark">En curso</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ fila.registro.centro.nombre }}</td>
+                    <td>
+                        {% if fila.segundos is not null %}
+                            {{ (fila.segundos // 3600) }}h
+                            {{ ((fila.segundos % 3600) // 60)|round(0, 'floor') }}m
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        No hay registros en este periodo.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
